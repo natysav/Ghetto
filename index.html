@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghetto Movement - Workout Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <h1>Ghetto Movement</h1>
+      <p class="subtitle">Natalia Savinova &middot; Phase 1</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <button class="nav-btn active" data-view="sessions">Sessions</button>
+      <button class="nav-btn" data-view="schedule">Schedule</button>
+      <button class="nav-btn" data-view="history">History</button>
+      <button class="nav-btn" data-view="settings">Settings</button>
+    </nav>
+
+    <!-- Sessions View -->
+    <section id="view-sessions" class="view active">
+      <div class="session-list" id="session-list"></div>
+    </section>
+
+    <!-- Session Detail / Workout Logging -->
+    <section id="view-workout" class="view">
+      <button class="back-btn" id="back-to-sessions">&larr; Back</button>
+      <div id="workout-header"></div>
+      <form id="workout-form">
+        <div id="workout-exercises"></div>
+        <div class="workout-meta">
+          <label>
+            Date
+            <input type="date" id="workout-date">
+          </label>
+          <label>
+            Notes
+            <textarea id="workout-notes" rows="2" placeholder="How did it feel? Any failures?"></textarea>
+          </label>
+          <label>
+            Deload?
+            <input type="checkbox" id="workout-deload">
+          </label>
+        </div>
+        <button type="submit" class="btn-primary" id="submit-workout">Save Workout</button>
+      </form>
+      <div id="submit-status" class="status-msg"></div>
+    </section>
+
+    <!-- Schedule View -->
+    <section id="view-schedule" class="view">
+      <h2>Weekly Schedule</h2>
+      <div id="schedule-grid" class="schedule-grid"></div>
+      <div class="schedule-notes">
+        <h3>Notes</h3>
+        <ul>
+          <li>E&M is a rolling session - if you skip one, do whichever is due next</li>
+          <li>Skip E&M on midweek heavy boxing day</li>
+          <li>Deload every 3rd repeating strength session (50% volume, same intensity)</li>
+          <li>Always start with Wrist Warm Up before handstand sessions</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- History View -->
+    <section id="view-history" class="view">
+      <h2>Recent Workouts</h2>
+      <div id="history-list" class="history-list">
+        <p class="muted">Workouts saved to your Google Sheet will appear here as local history.</p>
+      </div>
+    </section>
+
+    <!-- Settings View -->
+    <section id="view-settings" class="view">
+      <h2>Settings</h2>
+      <div class="settings-form">
+        <label>
+          Google Apps Script URL
+          <input type="url" id="setting-script-url" placeholder="https://script.google.com/macros/s/...">
+          <small>Paste the URL from your deployed Apps Script web app</small>
+        </label>
+        <button class="btn-primary" id="save-settings">Save Settings</button>
+        <div id="settings-status" class="status-msg"></div>
+
+        <div class="setup-instructions">
+          <h3>Setup Instructions</h3>
+          <ol>
+            <li>Open your <a href="https://docs.google.com/spreadsheets/d/10vtIY_i5itTTdUOJB3a1S8bra9vNlkrQAh_IlIgwvnE/edit" target="_blank">Google Sheet</a></li>
+            <li>Click <strong>Extensions &rarr; Apps Script</strong></li>
+            <li>Delete any existing code and paste the script from <code>google-apps-script.js</code></li>
+            <li>Click <strong>Deploy &rarr; New deployment</strong></li>
+            <li>Select type: <strong>Web app</strong></li>
+            <li>Set "Who has access" to <strong>Anyone</strong></li>
+            <li>Click <strong>Deploy</strong> and copy the URL</li>
+            <li>Paste the URL above and click Save</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="data/exercises.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
