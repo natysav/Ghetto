@@ -3,44 +3,19 @@ const PROGRAM = {
   phase: "Phase 1",
   startDate: "2025-04-06",
   coach: "Harry Williams",
-  website: "ghettomovement.com/online-harrywilliams",
 
   sessions: [
     {
       id: "wrist-warmup",
       name: "Wrist Warm Up",
       category: "Warm Up",
-      notes: "1-3 rounds, no rest. Only do more than 1 round if the wrists feel they need it.",
       blocks: [
         {
-          id: "wrist-A",
-          rounds: "1-3",
-          rest: "No rest",
+          rounds: "1-3", rest: "No rest", note: "Only do more than 1 round if wrists need it",
           exercises: [
-            {
-              id: "wrist-A1",
-              code: "A1",
-              name: "First knuckle raises / heel raises",
-              defaultReps: 20,
-              repType: "reps",
-              notes: "Steady pace, focus on contractions in forearms while pushing up and down."
-            },
-            {
-              id: "wrist-A2",
-              code: "A2",
-              name: "Fin pushups",
-              defaultReps: 12,
-              repType: "reps",
-              notes: "Exaggerate both ends - draw chest to hands at bottom, tense tricep at top with external rotation."
-            },
-            {
-              id: "wrist-A3",
-              code: "A3",
-              name: "Wrist rolls",
-              defaultReps: 8,
-              repType: "reps",
-              notes: "Hold more weight in knuckles than fingers, exaggerate ulnar and radial deviation."
-            }
+            { id: "ww-a1", code: "A1", name: "First knuckle raises / heel raises", prescription: "x 20", notes: "Steady pace, focus on forearm contractions while pushing up and down." },
+            { id: "ww-a2", code: "A2", name: "Fin pushups", prescription: "x 12", notes: "Exaggerate both ends. Bottom: draw chest to hands. Top: tense tricep, externally rotate." },
+            { id: "ww-a3", code: "A3", name: "Wrist rolls", prescription: "x 8", notes: "More weight in knuckles than fingers. Exaggerate ulnar and radial deviation." }
           ]
         }
       ]
@@ -49,37 +24,13 @@ const PROGRAM = {
       id: "shoulder-warmup",
       name: "Shoulder Warm Up",
       category: "Warm Up",
-      notes: "1 round, no rest.",
       blocks: [
         {
-          id: "shoulder-A",
-          rounds: "1",
-          rest: "No rest",
+          rounds: "1", rest: "No rest",
           exercises: [
-            {
-              id: "shoulder-A1",
-              code: "A1",
-              name: "Passive hang",
-              defaultReps: 60,
-              repType: "seconds",
-              notes: "60-120 sec accumulated. Minimise chalk use - challenge grip and forearms."
-            },
-            {
-              id: "shoulder-A2",
-              code: "A2",
-              name: "Pec stretch",
-              defaultReps: 30,
-              repType: "seconds/side",
-              notes: "30 sec each side. Use body rotation to apply pressure, keep anterior delt/pec glued to floor."
-            },
-            {
-              id: "shoulder-A3",
-              code: "A3",
-              name: "Pray to the handstand gods",
-              defaultReps: 60,
-              repType: "seconds",
-              notes: "Tucked tailbone, weight in shoulders not spine. 30s normal, 20s arch, last 10s re-tuck."
-            }
+            { id: "sw-a1", code: "A1", name: "Passive hang", prescription: "x 60-120 sec", notes: "Accumulated as needed. Minimise chalk — challenge grip and forearms." },
+            { id: "sw-a2", code: "A2", name: "Pec stretch", prescription: "x 30 sec/side", notes: "Use body rotation for pressure. Keep anterior delt/pec glued to floor." },
+            { id: "sw-a3", code: "A3", name: "Pray to the handstand gods", prescription: "x 60 sec", notes: "Tucked tailbone, weight in shoulders not spine. 30s normal, 20s arch, last 10s re-tuck." }
           ]
         }
       ]
@@ -90,110 +41,32 @@ const PROGRAM = {
       category: "E&M",
       blocks: [
         {
-          id: "em1-A",
-          rounds: "1",
-          rest: "No rest",
+          rounds: "1", rest: "No rest",
           exercises: [
-            {
-              id: "em1-A1",
-              code: "A1",
-              name: "Supine bodyline drill",
-              defaultReps: 60,
-              repType: "seconds",
-              notes: "Lumbar spine connected, open up. Every muscle tight with 1.25-2.5kg weight."
-            },
-            {
-              id: "em1-A2",
-              code: "A2",
-              name: "Figure 4 rotations",
-              defaultReps: 60,
-              repType: "seconds",
-              notes: "Sit upright, rotate through hips keeping both glutes pressed to floor."
-            },
-            {
-              id: "em1-A3",
-              code: "A3",
-              name: "Prone bodyline drill",
-              defaultReps: 60,
-              repType: "seconds",
-              notes: "Shoulders to ears, arms straight, everything tight, push tops of feet into floor."
-            },
-            {
-              id: "em1-A4",
-              code: "A4",
-              name: "Weighted and resisted tailors",
-              defaultReps: 60,
-              repType: "seconds",
-              notes: "60s letting weight win, then 5x5s resist up with weights/hands, then actively push knees to ground 5s."
-            }
+            { id: "em1-a1", code: "A1", name: "Supine bodyline drill", prescription: "x 60 sec", notes: "Lumbar spine connected, open up. Every muscle tight. 1.25-2.5kg weight." },
+            { id: "em1-a2", code: "A2", name: "Figure 4 rotations", prescription: "x 60 sec", notes: "Sit upright, rotate through hips, both glutes pressed to floor." },
+            { id: "em1-a3", code: "A3", name: "Prone bodyline drill", prescription: "x 60 sec", notes: "Shoulders to ears, arms straight, everything tight, push tops of feet into floor." },
+            { id: "em1-a4", code: "A4", name: "Weighted & resisted tailors", prescription: "x 60 sec", notes: "Let weight win 60s, then 5x5s resist up, then actively push knees to ground 5s." }
           ]
         },
         {
-          id: "em1-B",
-          rounds: "3",
-          rest: "60 sec between rounds",
-          restBefore: "180 sec",
+          rounds: "3", rest: "60 sec between rounds", restBefore: "180 sec",
           exercises: [
-            {
-              id: "em1-B1",
-              code: "B1",
-              name: "Chest to wall handstand",
-              defaultReps: 40,
-              repType: "seconds",
-              notes: "40-60 sec. Add 1 sec to all rounds each week. Stay still, stare at same spot. Only toes touch wall.",
-              progressive: "+1 sec/week to all rounds"
-            },
-            {
-              id: "em1-B2",
-              code: "B2",
-              name: "Straddle ups",
-              defaultReps: 5,
-              repType: "reps",
-              holdTime: 5,
-              notes: "5 reps with 5 sec hold each. Hold done in standing upright split, contract glutes/quads to minimise anterior pelvic tilt."
-            }
+            { id: "em1-b1", code: "B1", name: "Chest to wall handstand", prescription: "x 40-60 sec", notes: "Add 1 sec to all rounds each week. Stay still, stare at same spot. Only toes touch wall.", progressive: "+1 sec/week" },
+            { id: "em1-b2", code: "B2", name: "Straddle ups", prescription: "x 5 (5 sec hold each)", notes: "Hold in standing upright split. Contract glutes/quads to minimise anterior pelvic tilt." }
           ]
         },
         {
-          id: "em1-C",
-          rounds: "1",
-          rest: "Rest as required",
-          restBefore: "120 sec",
+          rounds: "1", rest: "Rest as required", restBefore: "120 sec",
           exercises: [
-            {
-              id: "em1-C1",
-              code: "C1",
-              name: "Heel pull from the wall",
-              defaultReps: 20,
-              repType: "reps (accumulated)",
-              notes: "20-40 accumulated. Heel to wall, belly to spine, curled fingers, do heel raise while driving fingertips into floor. Add 1 rep per session.",
-              progressive: "+1 rep/session"
-            }
+            { id: "em1-c1", code: "C1", name: "Heel pull from the wall", prescription: "x 20-40 accumulated", notes: "Heel to wall, belly to spine, curled fingers. Drive fingertips into floor. Hold pause before lowering.", progressive: "+1 rep/session" }
           ]
         },
         {
-          id: "em1-D",
-          rounds: "3",
-          rest: "60 sec between rounds",
-          restBefore: "180 sec",
+          rounds: "3", rest: "60 sec between rounds", restBefore: "180 sec",
           exercises: [
-            {
-              id: "em1-D1",
-              code: "D1",
-              name: "Shoulder line push-up from wall",
-              defaultReps: 5,
-              repType: "reps",
-              notes: "5-10 reps. Toe to wall, shoulders in front of wrists, pull hips forwards. Add 1 rep to 1 round per session.",
-              progressive: "+1 rep to 1 round/session"
-            },
-            {
-              id: "em1-D2",
-              code: "D2",
-              name: "Middle split pulses",
-              defaultReps: 30,
-              repType: "seconds pulses + 20 sec hold",
-              notes: "30s pulses + 20s max depth hold. Hold weight in legs, squeeze adductors up, squeeze butt/quads down."
-            }
+            { id: "em1-d1", code: "D1", name: "Shoulder line push-up from wall", prescription: "x 5-10", notes: "Toe to wall, shoulders in front of wrists, pull hips forwards.", progressive: "+1 rep to 1 round/session" },
+            { id: "em1-d2", code: "D2", name: "Middle split pulses", prescription: "30 sec pulses + 20 sec hold", notes: "Weight in legs. Squeeze adductors up, squeeze butt and quads down." }
           ]
         }
       ]
@@ -204,110 +77,32 @@ const PROGRAM = {
       category: "E&M",
       blocks: [
         {
-          id: "em2-A",
-          rounds: "1",
-          rest: "No rest",
+          rounds: "1", rest: "No rest",
           exercises: [
-            {
-              id: "em2-A1",
-              code: "A1",
-              name: "Supine bodyline drill",
-              defaultReps: 60,
-              repType: "seconds",
-              notes: "Lumbar spine connected, open up. Every muscle tight with 1.25-2.5kg weight."
-            },
-            {
-              id: "em2-A2",
-              code: "A2",
-              name: "Banded pull to knee extension",
-              defaultReps: 3,
-              repType: "reps",
-              holdTime: 5,
-              notes: "3 reps with 5 sec hold in each position."
-            },
-            {
-              id: "em2-A3",
-              code: "A3",
-              name: "Prone bodyline drill",
-              defaultReps: 60,
-              repType: "seconds",
-              notes: "Shoulders to ears, arms straight, everything tight, push tops of feet into floor."
-            },
-            {
-              id: "em2-A4",
-              code: "A4",
-              name: "Dynamic quad stretch",
-              defaultReps: 60,
-              repType: "seconds",
-              notes: "Alternate between forward relaxed position pushing through hip flexor, and heavy posterior pelvic tilt pushing small of back to wall. 5-10 sec each side."
-            }
+            { id: "em2-a1", code: "A1", name: "Supine bodyline drill", prescription: "x 60 sec", notes: "Lumbar spine connected, open up. Every muscle tight. 1.25-2.5kg weight." },
+            { id: "em2-a2", code: "A2", name: "Banded pull to knee extension", prescription: "x 3 (5 sec hold each)", notes: "3 reps with 5 sec hold in each position." },
+            { id: "em2-a3", code: "A3", name: "Prone bodyline drill", prescription: "x 60 sec", notes: "Shoulders to ears, arms straight, everything tight, push tops of feet into floor." },
+            { id: "em2-a4", code: "A4", name: "Dynamic quad stretch", prescription: "x 60 sec alternating", notes: "Alternate between forward relaxed position through hip flexor and heavy posterior pelvic tilt. 5-10 sec each side." }
           ]
         },
         {
-          id: "em2-B",
-          rounds: "3",
-          rest: "60 sec between rounds",
-          restBefore: "180 sec",
+          rounds: "3", rest: "60 sec between rounds", restBefore: "180 sec",
           exercises: [
-            {
-              id: "em2-B1",
-              code: "B1",
-              name: "Chest to wall handstand",
-              defaultReps: 40,
-              repType: "seconds",
-              notes: "40-60 sec. Add 1 sec to all rounds each week. Stay still, stare at same spot. Only toes touch wall.",
-              progressive: "+1 sec/week to all rounds"
-            },
-            {
-              id: "em2-B2",
-              code: "B2",
-              name: "Jefferson Curl",
-              defaultReps: 5,
-              repType: "reps + 10 sec hold",
-              notes: "5 reps + 10 sec hold. Lighter bar/weight, focus on articulating spine, legs straight. Controlled tempo."
-            }
+            { id: "em2-b1", code: "B1", name: "Chest to wall handstand", prescription: "x 40-60 sec", notes: "Add 1 sec to all rounds each week. Stay still, stare at same spot.", progressive: "+1 sec/week" },
+            { id: "em2-b2", code: "B2", name: "Jefferson Curl", prescription: "x 5 + 10 sec hold", notes: "Lighter bar/weight. Focus on articulating spine, legs straight. Controlled tempo." }
           ]
         },
         {
-          id: "em2-C",
-          rounds: "1",
-          rest: "Rest as required",
-          restBefore: "120 sec",
+          rounds: "1", rest: "Rest as required", restBefore: "120 sec",
           exercises: [
-            {
-              id: "em2-C1",
-              code: "C1",
-              name: "Heel pull from the wall",
-              defaultReps: 20,
-              repType: "reps (accumulated)",
-              notes: "20-40 accumulated. Add 1 rep per session.",
-              progressive: "+1 rep/session"
-            }
+            { id: "em2-c1", code: "C1", name: "Heel pull from the wall", prescription: "x 20-40 accumulated", notes: "Add 1 rep per session.", progressive: "+1 rep/session" }
           ]
         },
         {
-          id: "em2-D",
-          rounds: "3",
-          rest: "60 sec between rounds",
-          restBefore: "180 sec",
+          rounds: "3", rest: "60 sec between rounds", restBefore: "180 sec",
           exercises: [
-            {
-              id: "em2-D1",
-              code: "D1",
-              name: "Shoulder line push-up from wall",
-              defaultReps: 5,
-              repType: "reps",
-              notes: "5-10 reps. Add 1 rep to 1 round per session.",
-              progressive: "+1 rep to 1 round/session"
-            },
-            {
-              id: "em2-D2",
-              code: "D2",
-              name: "Thoracic extension",
-              defaultReps: 60,
-              repType: "seconds",
-              notes: "Elevated shoulders, middle of scapula to edge of box, drive butt down towards floor."
-            }
+            { id: "em2-d1", code: "D1", name: "Shoulder line push-up from wall", prescription: "x 5-10", notes: "Add 1 rep to 1 round per session.", progressive: "+1 rep to 1 round/session" },
+            { id: "em2-d2", code: "D2", name: "Thoracic extension", prescription: "x 60 sec", notes: "Elevated shoulders, middle of scapula to edge of box, drive butt down towards floor." }
           ]
         }
       ]
@@ -318,110 +113,32 @@ const PROGRAM = {
       category: "E&M",
       blocks: [
         {
-          id: "em3-A",
-          rounds: "1",
-          rest: "No rest",
+          rounds: "1", rest: "No rest",
           exercises: [
-            {
-              id: "em3-A1",
-              code: "A1",
-              name: "Supine bodyline drill",
-              defaultReps: 60,
-              repType: "seconds",
-              notes: "Lumbar spine connected, open up. Every muscle tight with 1.25-2.5kg weight."
-            },
-            {
-              id: "em3-A2",
-              code: "A2",
-              name: "Figure 4 rotations",
-              defaultReps: 60,
-              repType: "seconds",
-              notes: "Sit upright, rotate through hips keeping both glutes pressed to floor."
-            },
-            {
-              id: "em3-A3",
-              code: "A3",
-              name: "Prone bodyline drill",
-              defaultReps: 60,
-              repType: "seconds",
-              notes: "Shoulders to ears, arms straight, everything tight, push tops of feet into floor."
-            },
-            {
-              id: "em3-A4",
-              code: "A4",
-              name: "Seated GM (Good Morning)",
-              defaultReps: 10,
-              repType: "reps + 10 sec hold",
-              notes: "10 reps + 10 sec hold. Knees far apart, actively arch as you fold forwards."
-            }
+            { id: "em3-a1", code: "A1", name: "Supine bodyline drill", prescription: "x 60 sec", notes: "Lumbar spine connected, open up. Every muscle tight. 1.25-2.5kg weight." },
+            { id: "em3-a2", code: "A2", name: "Figure 4 rotations", prescription: "x 60 sec", notes: "Sit upright, rotate through hips, both glutes pressed to floor." },
+            { id: "em3-a3", code: "A3", name: "Prone bodyline drill", prescription: "x 60 sec", notes: "Shoulders to ears, arms straight, everything tight, push tops of feet into floor." },
+            { id: "em3-a4", code: "A4", name: "Seated GM (Good Morning)", prescription: "x 10 + 10 sec hold", notes: "Knees far apart, actively arch as you fold forwards." }
           ]
         },
         {
-          id: "em3-B",
-          rounds: "3",
-          rest: "60 sec between rounds",
-          restBefore: "180 sec",
+          rounds: "3", rest: "60 sec between rounds", restBefore: "180 sec",
           exercises: [
-            {
-              id: "em3-B1",
-              code: "B1",
-              name: "Chest to wall handstand",
-              defaultReps: 40,
-              repType: "seconds",
-              notes: "40-60 sec. Add 1 sec to all rounds each week.",
-              progressive: "+1 sec/week to all rounds"
-            },
-            {
-              id: "em3-B2",
-              code: "B2",
-              name: "Straddled Jefferson curls",
-              defaultReps: 3,
-              repType: "reps + 10 sec hold",
-              notes: "3 reps + 10 sec hold. Narrow straddle, use weight to pull pelvis around femur."
-            }
+            { id: "em3-b1", code: "B1", name: "Chest to wall handstand", prescription: "x 40-60 sec", notes: "Add 1 sec to all rounds each week.", progressive: "+1 sec/week" },
+            { id: "em3-b2", code: "B2", name: "Straddled Jefferson curls", prescription: "x 3 + 10 sec hold", notes: "Narrow straddle, use weight to pull pelvis around femur." }
           ]
         },
         {
-          id: "em3-C",
-          rounds: "1",
-          rest: "Rest as required",
-          restBefore: "120 sec",
+          rounds: "1", rest: "Rest as required", restBefore: "120 sec",
           exercises: [
-            {
-              id: "em3-C1",
-              code: "C1",
-              name: "Heel pull from the wall",
-              defaultReps: 20,
-              repType: "reps (accumulated)",
-              notes: "20-40 accumulated. Add 1 rep per session.",
-              progressive: "+1 rep/session"
-            }
+            { id: "em3-c1", code: "C1", name: "Heel pull from the wall", prescription: "x 20-40 accumulated", notes: "Add 1 rep per session.", progressive: "+1 rep/session" }
           ]
         },
         {
-          id: "em3-D",
-          rounds: "3",
-          rest: "60 sec between rounds",
-          restBefore: "180 sec",
+          rounds: "3", rest: "60 sec between rounds", restBefore: "180 sec",
           exercises: [
-            {
-              id: "em3-D1",
-              code: "D1",
-              name: "Shoulder line push-up from wall",
-              defaultReps: 5,
-              repType: "reps",
-              notes: "5-10 reps. Add 1 rep to 1 round per session.",
-              progressive: "+1 rep to 1 round/session"
-            },
-            {
-              id: "em3-D2",
-              code: "D2",
-              name: "Butt elevated weighted pancake",
-              defaultReps: 5,
-              repType: "reps",
-              holdTime: 5,
-              notes: "5 reps with 5 sec hold each. Butt elevated so small of back is perfectly horizontal. Watch distal hamstrings."
-            }
+            { id: "em3-d1", code: "D1", name: "Shoulder line push-up from wall", prescription: "x 5-10", notes: "Add 1 rep to 1 round per session.", progressive: "+1 rep to 1 round/session" },
+            { id: "em3-d2", code: "D2", name: "Butt elevated weighted pancake", prescription: "x 5 (5 sec hold each)", notes: "Butt elevated so small of back is horizontal each rep. Watch distal hamstrings." }
           ]
         }
       ]
@@ -432,61 +149,17 @@ const PROGRAM = {
       category: "Strength",
       blocks: [
         {
-          id: "bas-A",
-          rounds: "5",
-          rest: "30-60 sec between movements",
+          rounds: "5", rest: "30-60 sec between movements",
           exercises: [
-            {
-              id: "bas-A1",
-              code: "A1",
-              name: "Pike push-ups",
-              defaultReps: 3,
-              repType: "reps",
-              tempo: "32X1",
-              notes: "3-5 reps. Hips above wrists, lower to hairline making triangle with hand heels. Elevate feet if too easy. Add 1 rep to 1 round per session.",
-              progressive: "+1 rep to 1 round/session"
-            },
-            {
-              id: "bas-A2",
-              code: "A2",
-              name: "(Weighted) ring chin up",
-              defaultReps: 3,
-              repType: "reps",
-              tempo: "2222",
-              notes: "3-5 reps. Start with +3-5kg. Add 1 rep to 1 round per session. Max out rep scheme then reset with more weight.",
-              progressive: "+1 rep to 1 round/session",
-              weighted: true
-            }
+            { id: "bas-a1", code: "A1", name: "Pike push-ups", prescription: "x 3-5", tempo: "32X1", notes: "Hips above wrists. Lower hairline to triangle of hand heels. Elevate feet if too easy.", progressive: "+1 rep to 1 round/session" },
+            { id: "bas-a2", code: "A2", name: "(Weighted) ring chin up", prescription: "x 3-5", tempo: "2222", notes: "Start +3-5kg. Max out rep scheme then reset with more weight.", progressive: "+1 rep to 1 round/session", weighted: true }
           ]
         },
         {
-          id: "bas-B",
-          rounds: "3",
-          rest: "60 sec between movements",
-          restBefore: "180 sec",
+          rounds: "3", rest: "60 sec between movements", restBefore: "180 sec",
           exercises: [
-            {
-              id: "bas-B1",
-              code: "B1",
-              name: "Pseudo planche push ups + scapula push ups",
-              defaultReps: 5,
-              defaultReps2: 5,
-              repType: "reps/reps",
-              tempo: "32X1 / controlled",
-              notes: "5/5 to 8/8. P.bars if wrists aren't ready, feet elevated to hand height. Keep protraction. Straight arms on scap push ups. Add 1 rep of both to 1 round per session.",
-              progressive: "+1 rep of both to 1 round/session"
-            },
-            {
-              id: "bas-B2",
-              code: "B2",
-              name: "Bar row + scapula pull ups",
-              defaultReps: 5,
-              defaultReps2: 5,
-              repType: "reps/reps",
-              tempo: "31X2 / controlled",
-              notes: "5/5 to 8/8. Back dominant, active scapula, drive chest to bar. Add 1 rep of both per session.",
-              progressive: "+1 rep of both/session"
-            }
+            { id: "bas-b1", code: "B1", name: "Pseudo planche push ups + scapula push ups", prescription: "x 5/5 to 8/8", tempo: "32X1 / controlled", notes: "P.bars if wrists aren't ready. Feet elevated to hand height. Keep protraction. Straight arms on scap push ups.", progressive: "+1 rep of both to 1 round/session" },
+            { id: "bas-b2", code: "B2", name: "Bar row + scapula pull ups", prescription: "x 5/5 to 8/8", tempo: "31X2 / controlled", notes: "Back dominant! Active scapula, drive chest to bar, lower controlled.", progressive: "+1 rep of both/session" }
           ]
         }
       ]
@@ -497,84 +170,24 @@ const PROGRAM = {
       category: "Strength",
       blocks: [
         {
-          id: "legs1-A",
-          rounds: "3",
-          rest: "90 sec between rounds",
+          rounds: "3", rest: "90 sec between rounds",
           exercises: [
-            {
-              id: "legs1-A1",
-              code: "A1",
-              name: "Seated to explosive stiff leg box jumps",
-              defaultReps: 5,
-              repType: "reps",
-              notes: "Lower boxes, land stiff legs. Be 'off' during sit. Eliminate eccentric, focus concentric triple extension. Sit 3 sec before each jump."
-            }
+            { id: "l1-a1", code: "A1", name: "Seated to explosive stiff leg box jumps", prescription: "x 5", notes: "Lower boxes, stiff leg landing. Be 'off' during sit. Focus concentric triple extension. Sit 3 sec before each jump." }
           ]
         },
         {
-          id: "legs1-B",
-          rounds: "3",
-          rest: "120 sec between movements",
-          restBefore: "120 sec",
-          notes: "First round 20% lighter than other 3 rounds",
+          rounds: "3", rest: "120 sec between movements", restBefore: "120 sec", note: "First round 20% lighter",
           exercises: [
-            {
-              id: "legs1-B1",
-              code: "B1",
-              name: "Back squat",
-              defaultReps: 8,
-              repType: "reps",
-              notes: "Start at ~8RM. First round 20% lighter. Add 2.5-5% to 1 round per session per week. Controlled tempo.",
-              progressive: "+2.5-5% to 1 round/session/week",
-              weighted: true
-            },
-            {
-              id: "legs1-B2",
-              code: "B2",
-              name: "Deadlift",
-              defaultReps: 8,
-              repType: "reps",
-              notes: "Start at ~8RM. First round 20% lighter. Add 2.5-5% to 1 round per session per week. Controlled tempo.",
-              progressive: "+2.5-5% to 1 round/session/week",
-              weighted: true
-            }
+            { id: "l1-b1", code: "B1", name: "Back squat", prescription: "x 8", notes: "Start ~8RM. First round 20% lighter. Controlled tempo.", progressive: "+2.5-5% to 1 round/session/week", weighted: true },
+            { id: "l1-b2", code: "B2", name: "Deadlift", prescription: "x 8", notes: "Start ~8RM. First round 20% lighter. Controlled tempo.", progressive: "+2.5-5% to 1 round/session/week", weighted: true }
           ]
         },
         {
-          id: "legs1-C",
-          rounds: "3",
-          rest: "60 sec between movements",
-          restBefore: "180 sec",
+          rounds: "3", rest: "60 sec between movements", restBefore: "180 sec",
           exercises: [
-            {
-              id: "legs1-C1",
-              code: "C1",
-              name: "Weighted back hyperextensions",
-              defaultReps: 6,
-              repType: "reps",
-              notes: "Pause at top for 1 sec, butt tight on entire concentric. Hold weight on chest. Controlled tempo.",
-              progressive: "+2.5-5% weight to 1 round/session",
-              weighted: true
-            },
-            {
-              id: "legs1-C2",
-              code: "C2",
-              name: "GHD / full ROM (weighted) sit ups",
-              defaultReps: 6,
-              repType: "reps",
-              notes: "Pause at top, let abs go into full extension. Roll spine up don't swing. Weight in front of head. Chin to chest.",
-              weighted: true
-            },
-            {
-              id: "legs1-C3",
-              code: "C3",
-              name: "Explosive weighted unilateral calf raises",
-              defaultReps: 8,
-              repType: "reps",
-              notes: "Push up aggressively to peak then lower. Close to failure at 8 reps.",
-              progressive: "+1 kg to 1 round/session",
-              weighted: true
-            }
+            { id: "l1-c1", code: "C1", name: "Weighted back hyperextensions", prescription: "x 6", notes: "Pause at top 1 sec, butt tight entire concentric. Weight on chest. Controlled tempo.", progressive: "+2.5-5% weight to 1 round/session", weighted: true },
+            { id: "l1-c2", code: "C2", name: "GHD / full ROM (weighted) sit ups", prescription: "x 6", notes: "Pause at top, full extension. Roll spine up, don't swing. Weight in front of head. Chin to chest.", weighted: true },
+            { id: "l1-c3", code: "C3", name: "Explosive weighted unilateral calf raises", prescription: "x 8", notes: "Push up aggressively to peak then lower. Close to failure at 8 reps.", progressive: "+1 kg to 1 round/session", weighted: true }
           ]
         }
       ]
@@ -585,93 +198,26 @@ const PROGRAM = {
       category: "Strength",
       blocks: [
         {
-          id: "legs2-A",
-          rounds: "1",
-          rest: "No rest between exercises",
+          rounds: "1", rest: "No rest between exercises",
           exercises: [
-            {
-              id: "legs2-A1a",
-              code: "A1",
-              name: "Bilateral reverse hops",
-              defaultReps: 20,
-              repType: "reps",
-              notes: "Use good trainers on grass/track. Slap the floor, treat contact time like 'hot potato'. Use upper body to propel and absorb."
-            },
-            {
-              id: "legs2-A1b",
-              code: "A1",
-              name: "Bilateral forwards hops",
-              defaultReps: 20,
-              repType: "reps",
-              notes: "Keep rebounds of similar size."
-            },
-            {
-              id: "legs2-A1c",
-              code: "A1",
-              name: "Unilateral reverse hops",
-              defaultReps: 20,
-              repType: "reps/foot",
-              notes: "Each foot."
-            },
-            {
-              id: "legs2-A1d",
-              code: "A1",
-              name: "Unilateral forwards hops",
-              defaultReps: 20,
-              repType: "reps",
-              notes: "Each foot."
-            },
-            {
-              id: "legs2-A1e",
-              code: "A1",
-              name: "Unilateral medial hops",
-              defaultReps: 20,
-              repType: "reps/foot",
-              notes: "Each foot."
-            }
+            { id: "l2-a1", code: "A1a", name: "Bilateral reverse hops", prescription: "x 20", notes: "Good trainers on grass/track. Slap floor, 'hot potato' contact time." },
+            { id: "l2-a2", code: "A1b", name: "Bilateral forwards hops", prescription: "x 20", notes: "Keep rebounds similar size." },
+            { id: "l2-a3", code: "A1c", name: "Unilateral reverse hops", prescription: "x 20/foot", notes: "Each foot." },
+            { id: "l2-a4", code: "A1d", name: "Unilateral forwards hops", prescription: "x 20", notes: "Each foot." },
+            { id: "l2-a5", code: "A1e", name: "Unilateral medial hops", prescription: "x 20/foot", notes: "Each foot." }
           ]
         },
         {
-          id: "legs2-B",
-          rounds: "3",
-          rest: "90 sec between rounds",
-          restBefore: "180 sec",
+          rounds: "3", rest: "90 sec between rounds", restBefore: "180 sec",
           exercises: [
-            {
-              id: "legs2-B1",
-              code: "B1",
-              name: "Medicine ball vertical throw/jump",
-              defaultReps: 6,
-              repType: "reps",
-              notes: "6-10kg ball. Use stretch reflex at bottom, throw everything vertical, focus on triple extension. Alt: Medicine ball 'dunk' x6 with 5-12kg.",
-              weighted: true
-            }
+            { id: "l2-b1", code: "B1", name: "Medicine ball vertical throw/jump", prescription: "x 6", notes: "6-10kg ball. Use stretch reflex at bottom, throw everything vertical. Triple extension. Alt: Med ball 'dunk' x6 (5-12kg).", weighted: true }
           ]
         },
         {
-          id: "legs2-C",
-          rounds: "3",
-          rest: "90 sec between movements",
-          restBefore: "180 sec",
+          rounds: "3", rest: "90 sec between movements", restBefore: "180 sec",
           exercises: [
-            {
-              id: "legs2-C1",
-              code: "C1",
-              name: "Rack pulls",
-              defaultReps: 6,
-              repType: "reps",
-              notes: "Neutral grip, keep explosive. Heavier than deadlift on Legs 1. Controlled tempo.",
-              weighted: true
-            },
-            {
-              id: "legs2-C2",
-              code: "C2",
-              name: "Barbell jumps",
-              defaultReps: 6,
-              repType: "reps",
-              notes: "Reset feet between reps. Stay at empty bar.",
-              weighted: true
-            }
+            { id: "l2-c1", code: "C1", name: "Rack pulls", prescription: "x 6", notes: "Neutral grip, keep explosive. Heavier than deadlift on Legs 1. Controlled tempo.", weighted: true },
+            { id: "l2-c2", code: "C2", name: "Barbell jumps", prescription: "x 6", notes: "Reset feet between reps. Stay at empty bar.", weighted: true }
           ]
         }
       ]
@@ -682,87 +228,22 @@ const PROGRAM = {
       category: "Strength",
       blocks: [
         {
-          id: "sas-A",
-          rounds: "4",
-          rest: "60 sec between movements",
+          rounds: "4", rest: "60 sec between movements",
           exercises: [
-            {
-              id: "sas-A1",
-              code: "A1",
-              name: "Swiss ball roll",
-              defaultReps: 4,
-              repType: "reps",
-              notes: "4-8 reps. Feet on ball, exaggerate both ends. Add 1 rep to 1 round per session.",
-              progressive: "+1 rep to 1 round/session"
-            },
-            {
-              id: "sas-A2",
-              code: "A2",
-              name: "Arched hang to crunch",
-              defaultReps: 3,
-              repType: "reps",
-              holdTime: 3,
-              notes: "3-5 reps with 3 sec hold each. Don't allow scap to change position on crunch."
-            }
+            { id: "sas-a1", code: "A1", name: "Swiss ball roll", prescription: "x 4-8", notes: "Feet on ball, exaggerate both ends.", progressive: "+1 rep to 1 round/session" },
+            { id: "sas-a2", code: "A2", name: "Arched hang to crunch", prescription: "x 3-5 (3 sec hold each)", notes: "Don't allow scap to change position on crunch." }
           ]
         },
         {
-          id: "sas-C",
-          rounds: "3",
-          rest: "30-45 sec between movements",
-          restBefore: "180 sec",
+          rounds: "3", rest: "30-45 sec between movements", restBefore: "180 sec",
           exercises: [
-            {
-              id: "sas-C1",
-              code: "C1",
-              name: "Ring support",
-              defaultReps: 15,
-              repType: "seconds",
-              notes: "15-30 sec. Straighten arms, turn out, look forwards. Add 2 sec to 1 round per session.",
-              progressive: "+2 sec to 1 round/session"
-            },
-            {
-              id: "sas-C2",
-              code: "C2",
-              name: "German hang",
-              defaultReps: 15,
-              repType: "seconds",
-              notes: "15-30 sec. Toe support ok. Keep body straight, look forwards, sink in shoulders but never turn off. Add 2 sec to 1 round per session.",
-              progressive: "+2 sec to 1 round/session"
-            },
-            {
-              id: "sas-C3",
-              code: "C3",
-              name: "Planche sliders",
-              defaultReps: 2,
-              repType: "reps + 10 sec hold",
-              tempo: "2222",
-              notes: "2-5 reps + 10 sec. Protract-retract-protract-shift weight forward-knees in-extend-line shoulders back. Add 1 rep to 1 round per week.",
-              progressive: "+1 rep to 1 round/week"
-            },
-            {
-              id: "sas-C5",
-              code: "C5",
-              name: "HLR (Hanging Leg Raises)",
-              defaultReps: 5,
-              repType: "reps",
-              tempo: "2122",
-              notes: "5-10 reps. No lats, all core, face chest forwards. Add 1 rep to 1 round per session.",
-              progressive: "+1 rep to 1 round/session"
-            }
+            { id: "sas-c1", code: "C1", name: "Ring support", prescription: "x 15-30 sec", notes: "Straighten arms, turn out, look forwards.", progressive: "+2 sec to 1 round/session" },
+            { id: "sas-c2", code: "C2", name: "German hang", prescription: "x 15-30 sec", notes: "Toe support ok. Keep body straight, look forwards, sink in shoulders but never turn off.", progressive: "+2 sec to 1 round/session" },
+            { id: "sas-c3", code: "C3", name: "Planche sliders", prescription: "x 2-5 + 10 sec", tempo: "2222", notes: "Protract-retract-protract-shift forward-knees in-extend-line back up.", progressive: "+1 rep to 1 round/week" },
+            { id: "sas-c5", code: "C5", name: "HLR (Hanging Leg Raises)", prescription: "x 5-10", tempo: "2122", notes: "No lats, all core, face chest forwards.", progressive: "+1 rep to 1 round/session" }
           ]
         }
       ]
     }
-  ],
-
-  weeklySchedule: {
-    monday: { sessions: ["E&M 1/2/3", "BAS"], note: "Day after rest - can do both sessions even with heavy boxing" },
-    tuesday: { sessions: ["E&M 2/3/1", "Legs 1"] },
-    wednesday: { sessions: ["SAS"], note: "Skip E&M on heavy boxing day" },
-    thursday: { sessions: ["E&M 3/1/2", "BAS"] },
-    friday: { sessions: ["E&M 1/2/3", "Legs 2"] },
-    saturday: { sessions: ["E&M 2/3/1", "SAS"], note: "Can do all sessions - Sunday is rest day" },
-    sunday: { sessions: ["Rest"] }
-  }
+  ]
 };

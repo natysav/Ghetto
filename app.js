@@ -1,308 +1,357 @@
-// ── State ──
-let currentSession = null;
+// ── Supabase Client ──
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let currentUser = null;
+let currentSessionId = null;
+let previousView = 'today';
 
 // ── Init ──
-document.addEventListener('DOMContentLoaded', () => {
-  renderSessionList();
-  renderSchedule();
-  renderHistory();
+document.addEventListener('DOMContentLoaded', async () => {
+  setupAuth();
   setupNav();
-  setupSettings();
+  document.getElementById('back-btn').addEventListener('click', goBack);
+  document.getElementById('back-history').addEventListener('click', () => showView('history'));
+  document.getElementById('save-workout').addEventListener('click', saveWorkout);
+  document.getElementById('logout-btn').addEventListener('click', logout);
 
-  document.getElementById('workout-date').valueAsDate = new Date();
-  document.getElementById('back-to-sessions').addEventListener('click', showSessions);
-  document.getElementById('workout-form').addEventListener('submit', submitWorkout);
+  // Check existing session
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) {
+    currentUser = session.user;
+    showApp();
+  }
 });
+
+// ── Auth ──
+function setupAuth() {
+  let isSignUp = false;
+  const form = document.getElementById('auth-form');
+  const toggleBtn = document.getElementById('auth-toggle');
+  const submitBtn = document.getElementById('auth-submit');
+  const status = document.getElementById('auth-status');
+
+  toggleBtn.addEventListener('click', () => {
+    isSignUp = !isSignUp;
+    submitBtn.textContent = isSignUp ? 'Sign Up' : 'Sign In';
+    toggleBtn.textContent = isSignUp
+      ? 'Already have an account? Sign In'
+      : "Don't have an account? Sign Up";
+    status.textContent = '';
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('auth-email').value.trim();
+    const password = document.getElementById('auth-password').value;
+    status.textContent = isSignUp ? 'Creating account...' : 'Signing in...';
+    status.className = 'status-msg loading';
+
+    const { data, error } = isSignUp
+      ? await sb.auth.signUp({ email, password })
+      : await sb.auth.signInWithPassword({ email, password });
+
+    if (error) {
+      status.textContent = error.message;
+      status.className = 'status-msg error';
+      return;
+    }
+
+    if (isSignUp && data.user && !data.session) {
+      status.textContent = 'Check your email to confirm your account.';
+      status.className = 'status-msg success';
+      return;
+    }
+
+    currentUser = data.user;
+    showApp();
+  });
+}
+
+async function logout() {
+  await sb.auth.signOut();
+  currentUser = null;
+  document.getElementById('main-app').classList.add('hidden');
+  document.getElementById('view-auth').classList.add('active');
+}
+
+function showApp() {
+  document.getElementById('view-auth').classList.remove('active');
+  document.getElementById('main-app').classList.remove('hidden');
+  document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-GB', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  });
+  renderSessionList('today-session-list');
+  renderSessionList('all-session-list');
+  loadHistory();
+}
 
 // ── Navigation ──
 function setupNav() {
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      const viewName = btn.dataset.view;
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-
-      const viewName = btn.dataset.view;
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-
-      if (viewName === 'sessions') {
-        document.getElementById('view-sessions').classList.add('active');
-      } else {
-        document.getElementById(`view-${viewName}`).classList.add('active');
-      }
+      showView(viewName);
+      if (viewName === 'history') loadHistory();
     });
   });
 }
 
+function showView(name) {
+  const mainViews = ['today', 'sessions', 'workout', 'history', 'detail'];
+  mainViews.forEach(v => document.getElementById(`view-${v}`).classList.remove('active'));
+  document.getElementById(`view-${name}`).classList.add('active');
+}
+
+function goBack() {
+  showView(previousView);
+}
+
 // ── Session List ──
-function renderSessionList() {
-  const container = document.getElementById('session-list');
+function renderSessionList(containerId) {
+  const container = document.getElementById(containerId);
   container.innerHTML = PROGRAM.sessions.map(session => {
-    const totalExercises = session.blocks.reduce((sum, b) => sum + b.exercises.length, 0);
+    const totalEx = session.blocks.reduce((sum, b) => sum + b.exercises.length, 0);
     return `
-      <div class="session-card" data-session-id="${session.id}">
+      <div class="session-card" data-sid="${session.id}">
         <div class="category">${session.category}</div>
         <h3>${session.name}</h3>
-        <div class="exercise-count">${totalExercises} exercises &middot; ${session.blocks.length} block${session.blocks.length > 1 ? 's' : ''}</div>
+        <div class="meta">${totalEx} exercises &middot; ${session.blocks.length} block${session.blocks.length > 1 ? 's' : ''}</div>
       </div>
     `;
   }).join('');
 
   container.querySelectorAll('.session-card').forEach(card => {
     card.addEventListener('click', () => {
-      const sessionId = card.dataset.sessionId;
-      openSession(sessionId);
+      previousView = containerId === 'today-session-list' ? 'today' : 'sessions';
+      openWorkout(card.dataset.sid);
     });
   });
 }
 
-// ── Open Session for Logging ──
-function openSession(sessionId) {
-  currentSession = PROGRAM.sessions.find(s => s.id === sessionId);
-  if (!currentSession) return;
+// ── Open Workout ──
+function openWorkout(sessionId) {
+  currentSessionId = sessionId;
+  const session = PROGRAM.sessions.find(s => s.id === sessionId);
+  if (!session) return;
 
-  // Header
-  const header = document.getElementById('workout-header');
-  header.innerHTML = `
-    <h2>${currentSession.name}</h2>
-    ${currentSession.notes ? `<div class="session-notes">${currentSession.notes}</div>` : ''}
+  document.getElementById('workout-header').innerHTML = `
+    <h2>${session.name}</h2>
+    <div class="session-info">${session.category} &middot; ${new Date().toLocaleDateString('en-GB')}</div>
   `;
 
-  // Reset date
-  document.getElementById('workout-date').valueAsDate = new Date();
-  document.getElementById('workout-notes').value = '';
-  document.getElementById('workout-deload').checked = false;
-  document.getElementById('submit-status').textContent = '';
-  document.getElementById('submit-status').className = 'status-msg';
-
-  // Build exercise forms
-  const container = document.getElementById('workout-exercises');
-  container.innerHTML = currentSession.blocks.map(block => {
-    const rounds = parseInt(block.rounds) || 1;
-    const maxRounds = block.rounds.includes('-') ? parseInt(block.rounds.split('-')[1]) : rounds;
+  const blocksHtml = session.blocks.map((block, bi) => {
+    const restParts = [];
+    if (block.restBefore) restParts.push(block.restBefore + ' rest before');
+    restParts.push(block.rest);
 
     return `
       <div class="block-section">
-        <div class="block-header">
-          <span class="rounds-info">${block.rounds} round${maxRounds > 1 ? 's' : ''}</span>
-          <span class="rest-info">${block.rest}${block.restBefore ? ' | ' + block.restBefore + ' rest before' : ''}</span>
+        <div class="block-info">
+          <span>${block.rounds} round${parseInt(block.rounds) > 1 || block.rounds.includes('-') ? 's' : ''}</span>
+          <span class="rest">${restParts.join(' | ')}</span>
         </div>
-        ${block.exercises.map(ex => renderExerciseInputs(ex, maxRounds)).join('')}
+        ${block.exercises.map(ex => renderExerciseRow(ex)).join('')}
       </div>
     `;
   }).join('');
 
-  // Toggle notes
-  container.querySelectorAll('.toggle-notes').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const notes = btn.nextElementSibling;
-      notes.classList.toggle('show');
-      btn.textContent = notes.classList.contains('show') ? 'Hide notes' : 'Show notes';
+  document.getElementById('workout-blocks').innerHTML = blocksHtml;
+  document.getElementById('workout-deload').checked = false;
+  document.getElementById('workout-notes').value = '';
+  document.getElementById('save-status').textContent = '';
+  document.getElementById('save-status').className = 'status-msg';
+
+  // Wire up checkboxes
+  document.querySelectorAll('.exercise-checkbox').forEach(cb => {
+    cb.addEventListener('change', () => {
+      cb.closest('.exercise-row').classList.toggle('completed', cb.checked);
     });
   });
 
-  // Switch view
-  document.getElementById('view-sessions').classList.remove('active');
-  document.getElementById('view-workout').classList.add('active');
+  // Wire up toggle notes
+  document.querySelectorAll('.toggle-notes').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const notes = btn.nextElementSibling;
+      notes.classList.toggle('show');
+      btn.textContent = notes.classList.contains('show') ? 'Hide coaching notes' : 'Coaching notes';
+    });
+  });
+
+  showView('workout');
 }
 
-function renderExerciseInputs(exercise, maxRounds) {
-  const inputsHtml = [];
-  for (let r = 1; r <= maxRounds; r++) {
-    inputsHtml.push(`
-      <div class="round-input-group">
-        <label>R${r}</label>
-        <input type="number" name="${exercise.id}_r${r}" placeholder="${exercise.defaultReps}" min="0" step="any" inputmode="decimal">
-      </div>
-    `);
-  }
-
-  const metaParts = [];
-  metaParts.push(exercise.repType);
-  if (exercise.tempo) metaParts.push(`<span class="tempo">${exercise.tempo}</span>`);
-  if (exercise.progressive) metaParts.push(`<span class="progressive">${exercise.progressive}</span>`);
-
-  const weightHtml = exercise.weighted ? `
-    <div class="weight-input">
-      <label>Weight (kg)</label>
-      <input type="number" name="${exercise.id}_weight" placeholder="0" min="0" step="0.5" inputmode="decimal">
-    </div>
-  ` : '';
+function renderExerciseRow(ex) {
+  const tags = [];
+  if (ex.tempo) tags.push(`<span class="tag tempo">${ex.tempo}</span>`);
+  if (ex.progressive) tags.push(`<span class="tag progressive">${ex.progressive}</span>`);
 
   return `
-    <div class="exercise-entry">
-      <div class="exercise-name"><span class="code">${exercise.code}</span>${exercise.name}</div>
-      <div class="exercise-meta">${metaParts.join(' &middot; ')}</div>
-      <button type="button" class="toggle-notes">Show notes</button>
-      <div class="exercise-notes">${exercise.notes}</div>
-      <div class="round-inputs">${inputsHtml.join('')}</div>
-      ${weightHtml}
+    <div class="exercise-row" data-eid="${ex.id}">
+      <div class="exercise-top">
+        <input type="checkbox" class="exercise-checkbox" data-eid="${ex.id}">
+        <div class="exercise-info">
+          <div class="exercise-name"><span class="code">${ex.code}</span> ${ex.name}</div>
+          <div class="exercise-prescription">${ex.prescription}</div>
+          ${tags.length ? `<div class="exercise-tags">${tags.join('')}</div>` : ''}
+          <button type="button" class="toggle-notes">Coaching notes</button>
+          <div class="exercise-notes-text">${ex.notes}</div>
+        </div>
+      </div>
+      <div class="exercise-extras">
+        <textarea data-field="notes" data-eid="${ex.id}" rows="1" placeholder="Notes (optional)"></textarea>
+        <input type="url" data-field="video" data-eid="${ex.id}" placeholder="Video link (optional)">
+      </div>
     </div>
   `;
 }
 
-function showSessions() {
-  document.getElementById('view-workout').classList.remove('active');
-  document.getElementById('view-sessions').classList.add('active');
-}
+// ── Save Workout ──
+async function saveWorkout() {
+  const session = PROGRAM.sessions.find(s => s.id === currentSessionId);
+  if (!session) return;
 
-// ── Submit Workout ──
-async function submitWorkout(e) {
-  e.preventDefault();
-
-  const status = document.getElementById('submit-status');
-  const submitBtn = document.getElementById('submit-workout');
-  const scriptUrl = localStorage.getItem('gm_script_url');
-
-  if (!scriptUrl) {
-    status.textContent = 'Please set your Google Apps Script URL in Settings first.';
-    status.className = 'status-msg error';
-    return;
-  }
-
-  const date = document.getElementById('workout-date').value;
-  const notes = document.getElementById('workout-notes').value;
-  const deload = document.getElementById('workout-deload').checked;
-
-  // Collect all exercise data
-  const exercises = [];
-  currentSession.blocks.forEach(block => {
-    const maxRounds = block.rounds.includes('-') ? parseInt(block.rounds.split('-')[1]) : (parseInt(block.rounds) || 1);
-    block.exercises.forEach(ex => {
-      const rounds = [];
-      for (let r = 1; r <= maxRounds; r++) {
-        const input = document.querySelector(`[name="${ex.id}_r${r}"]`);
-        const val = input ? input.value : '';
-        if (val !== '') rounds.push(val);
-      }
-      const weightInput = document.querySelector(`[name="${ex.id}_weight"]`);
-      const weight = weightInput ? weightInput.value : '';
-
-      if (rounds.length > 0) {
-        exercises.push({
-          code: ex.code,
-          name: ex.name,
-          repType: ex.repType,
-          rounds: rounds,
-          weight: weight,
-          tempo: ex.tempo || ''
-        });
-      }
-    });
-  });
-
-  if (exercises.length === 0) {
-    status.textContent = 'Please log at least one exercise.';
-    status.className = 'status-msg error';
-    return;
-  }
-
-  const payload = {
-    date: date,
-    session: currentSession.name,
-    category: currentSession.category,
-    deload: deload,
-    notes: notes,
-    exercises: exercises
-  };
-
-  submitBtn.disabled = true;
+  const saveBtn = document.getElementById('save-workout');
+  const status = document.getElementById('save-status');
+  saveBtn.disabled = true;
   status.textContent = 'Saving...';
   status.className = 'status-msg loading';
 
-  try {
-    const response = await fetch(scriptUrl, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(payload)
+  // Collect exercise data
+  const exerciseData = [];
+  session.blocks.forEach(block => {
+    block.exercises.forEach(ex => {
+      const checkbox = document.querySelector(`.exercise-checkbox[data-eid="${ex.id}"]`);
+      const notesEl = document.querySelector(`textarea[data-eid="${ex.id}"][data-field="notes"]`);
+      const videoEl = document.querySelector(`input[data-eid="${ex.id}"][data-field="video"]`);
+
+      exerciseData.push({
+        exercise_id: ex.id,
+        exercise_name: `${ex.code} ${ex.name}`,
+        completed: checkbox ? checkbox.checked : false,
+        notes: notesEl ? notesEl.value.trim() : '',
+        video_url: videoEl ? videoEl.value.trim() : ''
+      });
     });
+  });
 
-    // no-cors means we can't read the response, but if it doesn't throw it likely worked
-    saveToLocalHistory(payload);
-    status.textContent = 'Workout saved!';
-    status.className = 'status-msg success';
-    renderHistory();
-  } catch (err) {
-    status.textContent = 'Error saving. Check your Apps Script URL. ' + err.message;
+  // Insert workout
+  const { data: workout, error: wErr } = await sb
+    .from('workouts')
+    .insert({
+      user_id: currentUser.id,
+      session_id: currentSessionId,
+      session_name: session.name,
+      date: new Date().toISOString().split('T')[0],
+      is_deload: document.getElementById('workout-deload').checked,
+      notes: document.getElementById('workout-notes').value.trim() || null
+    })
+    .select()
+    .single();
+
+  if (wErr) {
+    status.textContent = 'Error: ' + wErr.message;
     status.className = 'status-msg error';
-  } finally {
-    submitBtn.disabled = false;
-  }
-}
-
-// ── Local History ──
-function saveToLocalHistory(payload) {
-  const history = JSON.parse(localStorage.getItem('gm_history') || '[]');
-  history.unshift(payload);
-  if (history.length > 50) history.pop();
-  localStorage.setItem('gm_history', JSON.stringify(history));
-}
-
-function renderHistory() {
-  const container = document.getElementById('history-list');
-  const history = JSON.parse(localStorage.getItem('gm_history') || '[]');
-
-  if (history.length === 0) {
-    container.innerHTML = '<p class="muted">No workouts recorded yet. Select a session and start logging!</p>';
+    saveBtn.disabled = false;
     return;
   }
 
-  container.innerHTML = history.map(entry => {
-    const exerciseSummary = entry.exercises.map(ex =>
-      `${ex.code} ${ex.name}: ${ex.rounds.join('/')}`
-      + (ex.weight ? ` @${ex.weight}kg` : '')
-    ).join(', ');
+  // Insert exercise logs
+  const logs = exerciseData.map(ex => ({
+    workout_id: workout.id,
+    exercise_id: ex.exercise_id,
+    exercise_name: ex.exercise_name,
+    completed: ex.completed,
+    notes: ex.notes || null,
+    video_url: ex.video_url || null
+  }));
 
+  const { error: eErr } = await sb.from('exercise_logs').insert(logs);
+
+  if (eErr) {
+    status.textContent = 'Workout saved but exercise details failed: ' + eErr.message;
+    status.className = 'status-msg error';
+    saveBtn.disabled = false;
+    return;
+  }
+
+  status.textContent = 'Workout saved!';
+  status.className = 'status-msg success';
+  saveBtn.disabled = false;
+}
+
+// ── History ──
+async function loadHistory() {
+  const container = document.getElementById('history-list');
+  container.innerHTML = '<div class="no-data">Loading...</div>';
+
+  const { data, error } = await sb
+    .from('workouts')
+    .select('*')
+    .eq('user_id', currentUser.id)
+    .order('date', { ascending: false })
+    .order('created_at', { ascending: false })
+    .limit(50);
+
+  if (error) {
+    container.innerHTML = `<div class="no-data">Error loading history: ${error.message}</div>`;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.innerHTML = '<div class="no-data">No workouts recorded yet. Pick a session and start!</div>';
+    return;
+  }
+
+  container.innerHTML = data.map(w => {
+    const dateStr = new Date(w.date + 'T00:00:00').toLocaleDateString('en-GB', {
+      weekday: 'short', day: 'numeric', month: 'short'
+    });
     return `
-      <div class="history-entry">
-        <div class="date">${entry.date}${entry.deload ? '<span class="deload-badge">Deload</span>' : ''}</div>
-        <div class="session-name">${entry.session}</div>
-        <div class="summary">${exerciseSummary}</div>
-        ${entry.notes ? `<div class="summary" style="margin-top:4px;font-style:italic">${entry.notes}</div>` : ''}
+      <div class="history-entry" data-wid="${w.id}">
+        <div class="date">${dateStr}${w.is_deload ? '<span class="deload-badge">Deload</span>' : ''}</div>
+        <div class="session-name">${w.session_name}</div>
+        ${w.notes ? `<div class="summary">${w.notes}</div>` : ''}
       </div>
     `;
   }).join('');
-}
 
-// ── Schedule ──
-function renderSchedule() {
-  const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
-  const shortDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  const grid = document.getElementById('schedule-grid');
-
-  grid.innerHTML = days.map((day, i) => {
-    const info = PROGRAM.weeklySchedule[day];
-    const isRest = info.sessions.includes('Rest');
-    return `
-      <div class="schedule-day${isRest ? ' rest' : ''}">
-        <span class="day-name">${shortDays[i]}</span>
-        <div>
-          <div class="day-sessions">${info.sessions.join(' + ')}</div>
-          ${info.note ? `<div class="day-note">${info.note}</div>` : ''}
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-// ── Settings ──
-function setupSettings() {
-  const urlInput = document.getElementById('setting-script-url');
-  const saved = localStorage.getItem('gm_script_url');
-  if (saved) urlInput.value = saved;
-
-  document.getElementById('save-settings').addEventListener('click', () => {
-    const url = urlInput.value.trim();
-    const status = document.getElementById('settings-status');
-    if (url) {
-      localStorage.setItem('gm_script_url', url);
-      status.textContent = 'Settings saved!';
-      status.className = 'status-msg success';
-    } else {
-      localStorage.removeItem('gm_script_url');
-      status.textContent = 'URL cleared.';
-      status.className = 'status-msg error';
-    }
-    setTimeout(() => { status.textContent = ''; status.className = 'status-msg'; }, 3000);
+  container.querySelectorAll('.history-entry').forEach(entry => {
+    entry.addEventListener('click', () => openDetail(entry.dataset.wid, data));
   });
+}
+
+async function openDetail(workoutId, workoutsCache) {
+  const workout = workoutsCache.find(w => w.id === workoutId);
+  if (!workout) return;
+
+  const { data: logs } = await sb
+    .from('exercise_logs')
+    .select('*')
+    .eq('workout_id', workoutId)
+    .order('created_at', { ascending: true });
+
+  const dateStr = new Date(workout.date + 'T00:00:00').toLocaleDateString('en-GB', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  });
+
+  const content = document.getElementById('detail-content');
+  content.innerHTML = `
+    <div class="detail-header">
+      <h2>${workout.session_name}${workout.is_deload ? ' <span class="deload-badge">Deload</span>' : ''}</h2>
+      <div class="date">${dateStr}</div>
+      ${workout.notes ? `<div class="notes">${workout.notes}</div>` : ''}
+    </div>
+    ${(logs || []).map(log => `
+      <div class="detail-exercise">
+        <span class="status-icon">${log.completed ? '&#9745;' : '&#9744;'}</span>
+        <strong>${log.exercise_name}</strong>
+        ${log.notes ? `<div class="ex-notes">${log.notes}</div>` : ''}
+        ${log.video_url ? `<div class="ex-video"><a href="${log.video_url}" target="_blank">Video</a></div>` : ''}
+      </div>
+    `).join('')}
+  `;
+
+  showView('detail');
 }
