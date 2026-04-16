@@ -2,108 +2,97 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ghetto Movement - Workout Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Ghetto Movement Tracker</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div id="app">
-    <!-- Header -->
-    <header class="header">
-      <h1>Ghetto Movement</h1>
-      <p class="subtitle">Natalia Savinova &middot; Phase 1</p>
-    </header>
 
-    <!-- Navigation -->
-    <nav class="nav">
-      <button class="nav-btn active" data-view="sessions">Sessions</button>
-      <button class="nav-btn" data-view="schedule">Schedule</button>
-      <button class="nav-btn" data-view="history">History</button>
-      <button class="nav-btn" data-view="settings">Settings</button>
-    </nav>
-
-    <!-- Sessions View -->
-    <section id="view-sessions" class="view active">
-      <div class="session-list" id="session-list"></div>
+    <!-- Auth Screen -->
+    <section id="view-auth" class="view active">
+      <div class="auth-container">
+        <h1>Ghetto Movement</h1>
+        <p class="subtitle">Workout Tracker</p>
+        <form id="auth-form">
+          <input type="email" id="auth-email" placeholder="Email" required>
+          <input type="password" id="auth-password" placeholder="Password" required>
+          <button type="submit" class="btn-primary" id="auth-submit">Sign In</button>
+          <button type="button" class="btn-secondary" id="auth-toggle">Don't have an account? Sign Up</button>
+        </form>
+        <div id="auth-status" class="status-msg"></div>
+      </div>
     </section>
 
-    <!-- Session Detail / Workout Logging -->
-    <section id="view-workout" class="view">
-      <button class="back-btn" id="back-to-sessions">&larr; Back</button>
-      <div id="workout-header"></div>
-      <form id="workout-form">
-        <div id="workout-exercises"></div>
-        <div class="workout-meta">
-          <label>
-            Date
-            <input type="date" id="workout-date">
-          </label>
-          <label>
-            Notes
-            <textarea id="workout-notes" rows="2" placeholder="How did it feel? Any failures?"></textarea>
-          </label>
-          <label>
-            Deload?
+    <!-- Main App (shown after login) -->
+    <div id="main-app" class="hidden">
+
+      <!-- Header -->
+      <header class="header">
+        <div class="header-top">
+          <h1>Ghetto Movement</h1>
+          <button id="logout-btn" class="btn-small">Logout</button>
+        </div>
+        <p class="subtitle" id="today-date"></p>
+      </header>
+
+      <!-- Navigation -->
+      <nav class="nav">
+        <button class="nav-btn active" data-view="today">Today</button>
+        <button class="nav-btn" data-view="sessions">All Sessions</button>
+        <button class="nav-btn" data-view="history">History</button>
+      </nav>
+
+      <!-- Today View -->
+      <section id="view-today" class="view active">
+        <h2>Pick today's session</h2>
+        <div id="today-session-list" class="session-list"></div>
+      </section>
+
+      <!-- All Sessions View -->
+      <section id="view-sessions" class="view">
+        <h2>All Sessions</h2>
+        <div id="all-session-list" class="session-list"></div>
+      </section>
+
+      <!-- Active Workout View -->
+      <section id="view-workout" class="view">
+        <button class="back-btn" id="back-btn">&larr; Back</button>
+        <div id="workout-header"></div>
+        <div id="workout-blocks"></div>
+        <div class="workout-footer">
+          <label class="deload-label">
             <input type="checkbox" id="workout-deload">
+            Deload session (50% volume)
           </label>
+          <label>
+            Session notes
+            <textarea id="workout-notes" rows="2" placeholder="How did it feel?"></textarea>
+          </label>
+          <button class="btn-primary" id="save-workout">Save Workout</button>
+          <div id="save-status" class="status-msg"></div>
         </div>
-        <button type="submit" class="btn-primary" id="submit-workout">Save Workout</button>
-      </form>
-      <div id="submit-status" class="status-msg"></div>
-    </section>
+      </section>
 
-    <!-- Schedule View -->
-    <section id="view-schedule" class="view">
-      <h2>Weekly Schedule</h2>
-      <div id="schedule-grid" class="schedule-grid"></div>
-      <div class="schedule-notes">
-        <h3>Notes</h3>
-        <ul>
-          <li>E&M is a rolling session - if you skip one, do whichever is due next</li>
-          <li>Skip E&M on midweek heavy boxing day</li>
-          <li>Deload every 3rd repeating strength session (50% volume, same intensity)</li>
-          <li>Always start with Wrist Warm Up before handstand sessions</li>
-        </ul>
-      </div>
-    </section>
+      <!-- History View -->
+      <section id="view-history" class="view">
+        <h2>Workout History</h2>
+        <div id="history-list"></div>
+      </section>
 
-    <!-- History View -->
-    <section id="view-history" class="view">
-      <h2>Recent Workouts</h2>
-      <div id="history-list" class="history-list">
-        <p class="muted">Workouts saved to your Google Sheet will appear here as local history.</p>
-      </div>
-    </section>
+      <!-- Workout Detail View (from history) -->
+      <section id="view-detail" class="view">
+        <button class="back-btn" id="back-history">&larr; Back to History</button>
+        <div id="detail-content"></div>
+      </section>
 
-    <!-- Settings View -->
-    <section id="view-settings" class="view">
-      <h2>Settings</h2>
-      <div class="settings-form">
-        <label>
-          Google Apps Script URL
-          <input type="url" id="setting-script-url" placeholder="https://script.google.com/macros/s/...">
-          <small>Paste the URL from your deployed Apps Script web app</small>
-        </label>
-        <button class="btn-primary" id="save-settings">Save Settings</button>
-        <div id="settings-status" class="status-msg"></div>
-
-        <div class="setup-instructions">
-          <h3>Setup Instructions</h3>
-          <ol>
-            <li>Open your <a href="https://docs.google.com/spreadsheets/d/10vtIY_i5itTTdUOJB3a1S8bra9vNlkrQAh_IlIgwvnE/edit" target="_blank">Google Sheet</a></li>
-            <li>Click <strong>Extensions &rarr; Apps Script</strong></li>
-            <li>Delete any existing code and paste the script from <code>google-apps-script.js</code></li>
-            <li>Click <strong>Deploy &rarr; New deployment</strong></li>
-            <li>Select type: <strong>Web app</strong></li>
-            <li>Set "Who has access" to <strong>Anyone</strong></li>
-            <li>Click <strong>Deploy</strong> and copy the URL</li>
-            <li>Paste the URL above and click Save</li>
-          </ol>
-        </div>
-      </div>
-    </section>
+    </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
   <script src="data/exercises.js"></script>
   <script src="app.js"></script>
 </body>
